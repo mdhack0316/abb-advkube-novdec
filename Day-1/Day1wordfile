@@ -135,3 +135,88 @@ spec:
     type: Pod
 
 
+
+
+
+
+Scaling 
+
+
+  85  kubectl create deployment mayank --image nginx
+   86  kubectl get all
+   87  kubectl scale deployment mayank  --replicas 20
+   88  kubectl get  pods
+   89  kubectl scale deployment mayank  --replicas 1
+   90  kubectl get  pods
+   91  kubectl delete all --all --force
+   92  vim hpa.yaml
+   93  kubectl create -f hpa.yaml
+   94  kubectl get all
+   95  watchkubectl get all
+   96  watch kubectl get all
+   97  kubectl top pod
+   98  kubectl get pods -n kube-system
+   99  kubectl get all -n kube-system
+  100  kubectl delete deployment metrics-server -n kube-system
+  101  kubectl get all -n kube-system
+  102  kubectl delete svc metrics-server -n kube-system
+  103  kubectl create -f ms.yml
+  104  kubectl delete -f ms.yml
+  105  kubectl create -f ms.yml
+  106  kubectl top pod
+  107  kubectl top node
+  108  kubectl top pod
+  109  kubectl autoscale deployment php-apache --cpu 50%  --max 10 --min 1
+  110  kubectl get hpa
+  111  watch kubectl get podsl
+  112  watch kubectl get pods
+  113  kubectl get pods
+  114  kubectl get hpa
+  115  kubectl get pods
+  116  history
+
+
+
+root@master:~# cat hpa.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-apache
+spec:
+  selector:
+    matchLabels:
+      run: php-apache
+  template:
+    metadata:
+      labels:
+        run: php-apache
+    spec:
+      containers:
+      - name: php-apache
+        image: registry.k8s.io/hpa-example
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: 500m
+          requests:
+            cpu: 200m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: php-apache
+  labels:
+    run: php-apache
+spec:
+  ports:
+  - port: 80
+  selector:
+    run: php-apache
+
+
+
+ kubectl run -i --tty load-generator --rm --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"
+
+
+

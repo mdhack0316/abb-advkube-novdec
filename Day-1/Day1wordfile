@@ -220,3 +220,68 @@ spec:
 
 
 
+
+
+Daemonsets
+
+
+122  kubectl get nodes
+  123  vim daemonsets.yml
+  124  kubectl create -f daemonsets.yml
+  125  kubectl delete -f daemonsets.yml
+  126  vim daemonsets.yml
+  127  kubectl create -f daemonsets.yml
+  128  kubectl get all
+  129  kubectl get nodes
+  130  kubectl get all
+  131  kubectl get pod -o wide
+  132  kubectl delete -f daemonsets.yml
+  133  history
+
+root@master:~# cat daemonsets.yml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluentd-elasticsearch
+  namespace: mayank
+  labels:
+    k8s-app: fluentd-logging
+spec:
+  selector:
+    matchLabels:
+      name: fluentd-elasticsearch
+  template:
+    metadata:
+      labels:
+        name: fluentd-elasticsearch
+    spec:
+      tolerations:
+      # these tolerations are to have the daemonset runnable on control plane nodes
+      # remove them if your control plane nodes should not run pods
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/master
+        operator: Exists
+        effect: NoSchedule
+      containers:
+      - name: fluentd-elasticsearch
+        image: quay.io/fluentd_elasticsearch/fluentd:v5.0.1
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        volumeMounts:
+        - name: varlog
+          mountPath: /var/log
+      # it may be desirable to set a high priority class to ensure that a DaemonSet Pod
+      # preempts running Pods
+      # priorityClassName: important
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: varlog
+        hostPath:
+          path: /var/log
+

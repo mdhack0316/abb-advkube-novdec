@@ -1,0 +1,59 @@
+Deployment Strategy 
+
+
+ 149  kubectl create deployment webapp   --image  quay.io/mayank123modi/strategy:v1
+  150  kubectl describe deployment webapp
+  151  kubectl get all
+  152  kubectl scale deployment webapp --replicas 20
+  153  kubectl expose deployment webapp --port 80  --type NodePort
+  154  kubectl get svc
+  155  curl ifconfig.me
+  156  kubectl get all
+  157  kubectl get deployment -o wide
+  158  kubectl set image  deployment webapp  strategy=quay.io/mayank123modi/strategy:v2   ; watch kubectl get pods
+  159  kubectl get pods
+  160  kubectl rollout history deployment webapp
+  161  kubectl rollout undo  deployment webapp  ; watch kubectl get pods
+  162  kubectl rollout history deployment webapp
+  163  kubectl create deployment webapp --image quay.io/mayank123modi/strategy:v1   --dry-run -o yaml > dep-strategy.yaml
+  164  vim dep-strategy.yaml
+  165  kubectl delete -f dep-strategy.yaml
+  166  kubectl create -f dep-strategy.yaml
+  167  kubectl scale deployment webapp --replicas 20
+  168  kubectl get all
+  169  kubectl describe deployment webapp
+  170  kubectl get deployment -o wide
+  171  kubectl set image  deployment webapp  strategy=quay.io/mayank123modi/strategy:v2   ; watch kubectl get pods
+  172  kubectl get pods
+  173  kubectl rollout history deployment webapp
+  174  kubectl rollout undo  deployment webapp  ; watch kubectl get pods
+  175  kubectl rollout history deployment webapp
+
+
+
+root@master:~# cat dep-strategy.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: webapp
+  name: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - image: quay.io/mayank123modi/strategy:v1
+        name: strategy
+        resources: {}
+status: {}
+
+

@@ -57,3 +57,148 @@ spec:
 status: {}
 
 
+
+Configmap And Secrets 
+
+
+
+  187  kubectl run  mydb   --image mysql
+  188  kubectl get pods
+  189  kubectl logs mydb
+  190  kubectl run  mydb1   --image mysql   --env  MYSQL_ROOT_PASSWORD=redhat
+  191  watch kubectl logs mydb1
+  192  kubectl get pods
+  193  kubectl describe pod mydb1
+  194  kubectl exec -it mydb1  -- env
+  195  kubectl exec -it mydb1  -- mysql -u root -predhat
+  196  kubectl exec -it mydb1  -- mysql -u root -predhatsdfsfg
+  197  kubectl exec -it mydb1  -- mysql -u root -predhatsdfsfgsf
+  198  kubectl exec -it mydb1  -- mysql -u root -predhat
+  199  kubectl run  mydb2   --image mysql   --env  MYSQL_ROOT_PASSWORD=redhat   --env MYSQL_DATABASE=abb   --env MYSQL_USER=mayank     --env MYSQL_PASSWORD=qwerty   --dry-run -o yaml  > mydb.yaml
+  200  vim mydb.yaml
+  201  kubectl create -f mydb.yaml
+  202  kubectl descrie pod mydb2
+  203  kubectl describe pod mydb2
+  204  kubectl exec -it mydb2   -- env
+  205  kubectl exec -it mydb2   -- mysql -u root -predhat
+  206  kubectl exec -it mydb2   -- mysql -u mayank -psdfhsdfs
+  207  kubectl exec -it mydb2   -- mysql -u mayank -pqwerty
+  208  cat mydb.yaml
+  209  vim   mayankfile
+  210  cat mayankfile
+  211  kubectl create configmap mayank --from-env-file mayankfile
+  212  kubectl describe cm mayank
+  213  kubectl create secret generic  mayank --from-env-file mayankfile
+  214  kubectl describe secret mayank
+  215  cat mayankfile
+  216  kubectl describe secret mayank
+  217  kubectl get secret mayank   -o yaml
+  218  echo  dGVzdGluZw==   | base64 -d
+  219  cp mydb.yaml   cmmydb.yaml
+  220  vim cmmydb.yaml
+  221  cp cmmydb.yaml secretmydb.yml
+  222  vim secretmydb.yml
+  223  kubectl create -f cmmydb.yaml  -f secretmydb.yml
+  224  kubectl get pods
+  225  kubectl describe pod secretmydb
+  226  kubectl exec -it secretmydb -- env
+  227  kubectl exec -it secretmydb -- mysql -u root -pmayank@123
+  228  cat cmmydb.yaml
+  229  cat secretmydb.yml
+  230  history
+  231  kubectl delete all --all --force
+  232  history
+
+
+
+
+
+root@master:~# cat mydb.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: mydb2
+spec:
+  containers:
+  - env:
+    - name: MYSQL_ROOT_PASSWORD
+      value: redhat
+    - name: MYSQL_DATABASE
+      value: abb
+    - name: MYSQL_USER
+      value: mayank
+    - name: MYSQL_PASSWORD
+      value: qwerty
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+
+root@master:~# cat cmmydb.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: cmmydb
+spec:
+  containers:
+  - envFrom:
+    - configMapRef:
+        name: mayank
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+
+root@master:~# cat secretmydb.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: secretmydb
+spec:
+  containers:
+  - envFrom:
+    - secretRef:
+        name: mayank
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+
+
+
+root@master:~# cat mayankfile
+MYSQL_ROOT_PASSWORD=mayank@123
+MYSQL_DATABASE=abb
+MYSQL_USER=testing
+MYSQL_PASSWORD=qwerty
+
+
+
+

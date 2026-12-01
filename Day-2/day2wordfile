@@ -201,4 +201,62 @@ MYSQL_PASSWORD=qwerty
 
 
 
+Network Policy
+
+
+ 238  kubectl create ns test
+  239  kubectl create ns casssandra
+  240  kubectl run  frontend  --image nginx  -n test
+  241  kubectl run  backend  --image nginx  -n test
+  242  kubectl get pods -n test
+  243  kubectl   -n test  exec -it frontend  --  curl backend
+  244  kubectl  -n  test expose pod backend --port 80
+  245  kubectl   -n test  exec -it frontend  --  curl backend
+  246  kubectl   -n test  exec -it backend   --  curl frontend
+  247  kubectl  -n  test expose pod frontend  --port 80
+  248  kubectl   -n test  exec -it backend   --  curl frontend
+  249  kubectl -n cassandra   run  cassandra  --image nginx
+  250  kubectl create ns cassandra   ; kubectl -n cassandra   run  cassandra  --image nginx
+  251  kubectl get pods -n cassandra
+  252  kubectl expose  pod cassandra --port 80   -n cassandra
+  253  kubectl   -n test  exec -it backend   --  curl cassandra
+  254  kubectl   -n test  exec -it backend   --  curl cassandra.cassandra
+  255  kubectl   -n cassandra  exec -it cassandra   --  curl backend
+  256  kubectl   -n cassandra  exec -it cassandra   --  curl backend.test
+  257  kubectl get pods --show-labels  -n test
+  258  kubectl get pods --show-labels  -n cassandra
+  259  git clone https://github.com/mdhack0316/kubernetes
+  260  cd kubernetes/main/network-policy/
+  261  ls -l
+  262  vim 1-default-deny.yml
+  263  kubectl -n test exec -it frontend -- curl backend
+  264  kubectl apply -f 1-default-deny.yml
+  265  kubectl -n test exec -it frontend -- curl backend
+  266  kubectl -n test exec -it backend -- curl frontend
+  267  cat 2-frontend_egress.yml
+  268  kubectl create -f 2-frontend_egress.yml
+  269  kubectl -n test exec -it frontend -- curl backend
+  270  cat 3-backend_ingress.yml
+  271  kubectl apply -f 3-backend_ingress.yml
+  272  kubectl -n test exec -it frontend -- curl backend
+  273  kubectl -n test exec -it backend -- curl frontend
+  274  ls
+  275  cat 4-default-deny-cassandra.yml
+  276  kubectl create -f cas
+  277  kubectl create -f 4-default-deny-cassandra.yml
+  278  vim 5-backend_ingress_cassandra.yml
+  279  kubectl create -f 5-backend_ingress_cassandra.yml
+  280  kubectl -n test exec -it backend -- curl cassandra.cassandra
+  281  vim 6-cassandra_ingress.yml
+  282  kubectl create -f 6-cassandra_ingress.yml
+  283  kubectl -n test exec -it backend -- curl cassandra.cassandra
+  284  cat 5-backend_ingress_cassandra.yml
+  285  cat 6-cassandra_ingress.yml
+  286  kubectl get ns --show-labels
+  287  kubectl label ns test ns=test
+  288  kubectl label ns cassandra ns=cassandra
+  289  kubectl -n test exec -it backend -- curl cassandra.cassandra
+  290  cat 5-backend_ingress_cassandra.yml
+  291  history
+
 

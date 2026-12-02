@@ -1,0 +1,66 @@
+Kubernetes storage 
+
+ 293  kubectl get nodes
+  294  kubectl create deployment webapp   --image httpd
+  295  kubectl expose deployment webapp --port 80 --type NodePort
+  296  kubectl get svc
+  297  curl ifconfig.me
+  298  kubectl get pods
+  299  kubectl exec -it webapp-75dd7f7665-ng6t4   -- ls
+  300  kubectl exec -it webapp-75dd7f7665-ng6t4   -- ls htdocs/
+  301  kubectl exec -it webapp-75dd7f7665-ng6t4   -- bash
+  302  vim index.html
+  303  cat index.html
+  304  kubectl get all
+  305  kubectl cp index.html  webapp-75dd7f7665-ng6t4:/usr/local/apache2/htdocs/
+  306  kubectl delete pod webapp-75dd7f7665-ng6t4
+  307  vim pv.yaml
+  308  vim pvc.yaml
+  309  kubectl create -f pv.yaml
+  310  kubectl create -f pvc.yaml
+  311  kubectl get pv,pvc
+  312  kubectl create deployment test1  --image httpd --dry-run -o yaml > dep-storage.yml
+  313  vim dep
+  314  vim dep-storage.yml
+  315  kubectl create -f dep-storage.yml
+  316  kubectl get pods -o wide
+  317  kubectl expose deployment test1 --port 80 --type NodePort
+  318  kubectl get sc
+  319  kubectl get svc
+  320  kubectl get pods
+  321  kubectl cp index.html  test1-58ffc9bc88-bxddn:/usr/local/apache2/htdocs/
+  322  kubectl delete pod test1-58ffc9bc88-bxddn
+  323  kubectl get pods -o wide
+  324  kubectl delete pod test1-58ffc9bc88-8lnhb
+  325  kubectl get pods -o wide
+  326  kubectl delete all --all --force
+  327  kubectl delete -f pv.yaml   -f pvc.yaml
+  328  his
+  329  history
+
+root@master:~# cat pv.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mypv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /code
+    type: DirectoryOrCreate
+
+root@master:~# cat pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mypvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+

@@ -131,3 +131,29 @@ spec:
       timeoutSeconds: 5
 
 
+
+
+ 362  kubectl get all
+  363  kubectl create -f job.yaml
+  364  kubectl get jobs
+  365  kubectl get pods
+  366  kubectl logs helloworld-lh2w4
+  367  kubectl get jobs
+  368  vim job.yaml
+  369  cd ..
+  370  ls
+  371  cd cronjob/
+  372  ls
+  373  vim cj.yml
+  374  kubectl create -f cj.yml
+  375  vim cj.yml
+  376  kubectl create -f cj.yml
+  377  kubectl get cronjo
+  378  kubectl get cronjob
+  379  kubectl get pods
+  380  kubectl get cronjob
+  381  kubectl get pods
+  382  watch kubectl get pods
+  383  kubectl get pods
+  384  kubectl logs helloworld-cron-29936846-dsqvm
+

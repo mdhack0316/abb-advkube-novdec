@@ -64,3 +64,70 @@ spec:
     requests:
       storage: 1Gi
 
+
+
+
+
+Health Checks
+
+
+ 335  cd kubernetes/main/
+  336  ls
+  337  cd health/
+  338  ls
+  339  vim testjenkins.yml
+  340  #kubectl create -f testjenkins.yml  ;  kubectl expose pod jenkins --port 8080    --type NodePort   ; kubectl get svc
+  341  curl ifconfig.me
+  342  kubectl create -f testjenkins.yml  ;  kubectl expose pod jenkins --port 8080    --type NodePort   ; kubectl get svc
+  343  kubectl get pods
+  344  kubectl delete -f testjenkins.yml
+  345  vim jenkins.yml
+  346  kubectl create -f jenkins.yml
+  347  watch  kubectl get pods
+  348  his
+  349  history
+
+root@master:~/kubernetes/main/health# cat testjenkins.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: jenkins
+  name: jenkins
+spec:
+  containers:
+  - image: jenkins/jenkins:lts
+    name: jenkins
+root@master:~/kubernetes/main/health# cat jenkins.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: jenkins
+  name: jenkins
+spec:
+  containers:
+  - image: jenkins/jenkins:lts
+    name: jenkins
+    readinessProbe:
+      failureThreshold: 12
+      httpGet:
+        path: /login
+        port: 8080
+      initialDelaySeconds: 90
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 5
+    livenessProbe:
+      failureThreshold: 12
+      httpGet:
+        path: /login
+        port: 8080
+      initialDelaySeconds: 90
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 5
+
+

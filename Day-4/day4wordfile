@@ -167,3 +167,63 @@ RBAC
   503  kubectl get pv   --kubeconfig   mayank.config
 
 
+
+
+HELM
+
+
+ 511  helm
+  512  curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+  513  chmod 700 get_helm.sh
+  514  ./get_helm.sh
+  515  helm
+  516  helm list
+  517  helm repo ist
+  518  helm repo list
+  519  helm search hub apache
+  520  helm repo list
+  521  helm repo add mayank https://charts.bitnami.com/bitnami
+  522  helm repo list
+  523  helm repo update
+  524  helm search repo  apache
+  525  kubectl get all
+  526  helm list
+  527  helm search repo  apache
+  528  helm install mywebapp  mayank/apache
+  529  kubectl get all
+  530  kubectl get cm,secret
+  531  helm list
+  532  helm uninstall mayank
+  533  helm uninstall mywebapp
+  534  kubectl get all
+  535  helm repo add monitor  https://prometheus-community.github.io/helm-charts
+  536  helm repo update
+  537  helm pull monitor/kube-prometheus-stack
+  538  ls
+  539  helm pull monitor/kube-prometheus-stack    --untar
+  540  l
+  541  cd kube
+  542  ls
+  543  cd kube-prometheus-stack/
+  544  ls
+  545  cd tem
+  546* l
+  547  cd templates/
+  548  ls
+  549  tree
+  550  apt install tree -y
+  551  tree
+  552  tree | grep -i  yaml | wc -l
+  553  cd
+  554  helm install  mymonitoring  ./kube-prometheus-stack
+  555  kubectl get all
+  556  kubectl edit svc mymonitoring-grafana
+  557  kubectl get all
+  558  curl  ifconfig.me
+  559  kubectl get secret
+  560  kubectl get secret mymonitoring-grafana  -o yaml
+  561  echo   OWNsdXFoemd4dnlkQ1VzTGtMOVdwYzdxSWtYY09TSUFHaVVKOU55Zg==    | base64 -d
+  562  history
+
+
+

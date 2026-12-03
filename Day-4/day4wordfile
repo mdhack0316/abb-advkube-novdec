@@ -1,0 +1,115 @@
+Scheduling  
+
+
+ 392  kubectl get all
+  393  kubectl get nodes
+  394  kubectl run  mypod   --image nginx  --dry-run -o yaml  > nnpod.yaml
+  395  vim nnpod.yaml
+  396  kubectl create -f nnpod.yaml
+  397  kubectl get pods -o wide
+  398  kubectl get nodes
+  399  kubectl label node node1  ram=low
+  400  kubectl label node node2  ram=high
+  401  kubectl label node node3  ram=high
+  402  kubectl get nodes --show-labels
+  403  cp nnpod.yaml  nspod.yaml
+  404  vim nspod.yaml
+  405  kubectl create -f nspod.yaml
+  406  kubectl delete -f nspod.yaml
+  407  kubectl create -f nspod.yaml
+  408  kubectl get pods -o wide
+  409  kubectl delete all --all --force
+  410  kubectl create deployment  mayank --image nginx --replicas 20
+  411  kubectl get all
+  412  kubectl get pod  -o  wide
+  413  kubectl scale deployment mayank --replicas 20
+  414* kubectl scale deployment mayank --replicas 20
+  415  kubectl get pod  -o  wide
+  416  #kubectl taint node node2  mayank=test:NoSchedule
+  417  kubectl describe node | grep -i taint
+  418  kubectl taint node node2  mayank=test:NoSchedule
+  419  kubectl describe node | grep -i taint
+  420  kubectl scale deployment mayank --replicas 20
+  421  kubectl get pod  -o  wide
+  422  kubectl scale deployment mayank --replicas 1
+  423  kubectl taint node node2  mayank=test:NoSchedule-
+  424  kubectl scale deployment mayank --replicas 20
+  425  kubectl get pod  -o  wide
+  426  kubectl taint node node2  mayank=test:NoExecute
+  427  kubectl get pod  -o  wide
+  428  kubectl taint node node2  mayank=test:NoExecute-
+  429  kubectl scale deployment mayank --replicas 1
+  430  kubectl scale deployment mayank --replicas20
+  431  kubectl scale deployment mayank --replicas 20
+  432  kubectl get pods
+  433  kubectl get pods -o wide
+  434  kubectl taint node node2  mayank=test:NoSchedule
+  435  cp nspod.yaml   tolepod.yml
+  436  vim tolepod.yml
+  437  cat tolepod.yml
+  438  kubectl create -f tolepod.yml
+  439  kubectl get pods -o wide
+  440  kubectl delete all --all --force
+  441  history
+
+
+
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mypod
+  name: mypod
+spec:
+  nodeName: node3
+  containers:
+  - image: nginx
+    name: mypod
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+root@master:~# cat nspod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mypod
+  name: mypod
+spec:
+  nodeSelector:
+    ram: high
+  containers:
+  - image: nginx
+    name: mypod
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+root@master:~# cat tolepod.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mypod
+  name: mypod
+spec:
+  containers:
+  - image: nginx
+    name: mypod
+  tolerations:
+  - key: mayank
+    value: test
+    operator: Equal
+    effect: NoSchedule
+
+

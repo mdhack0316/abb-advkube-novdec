@@ -113,3 +113,58 @@ spec:
     effect: NoSchedule
 
 
+
+
+RBAC
+
+
+
+ 457  openssl  gen -out  mayank.key 1024
+  458  openssl  genrsa -out  mayank.key 1024
+  459  ls
+  460  openssl  req -new  -key mayank.key  -out mayank.csr  -subj  '/CN=mayank/O=tech'
+  461  ls
+  462  openssl x509 -req -in mayank.csr -out mayank.crt   -CAkey ca.key   -CA ca.crt  -CAcreateserial
+  463  ls
+  464  catma mayank.c
+  465  catma mayank.crt
+  466  cat mayank.crt
+  467  ls
+  468  cp /root/.kube/config   /
+  469  kubectl config set-cluster  kubernetes  --server https://172.31.28.217:6443   --certificate-authority=ca.crt  --kubeconfig mayank.config
+  470  cat mayank.c
+  471  cat mayank.config
+  472  kubectl config set-credentials  mayank  --client-key mayank.key  --client-certificate mayank.crt  --kubeconfig   mayank.config
+  473  cat mayank.config
+  474  kubectl config set-context myuser  --user mayank --cluster kubernetes  --namespace default  --kubeconfig mayank.config
+  475  cat mayank.config
+  476  kubectl get pods  --kubeconfig   mayank.config
+  477  kubectl config use-context myuser  --kubeconfig mayank.config
+  478  kubectl get pods  --kubeconfig   mayank.config
+  479  history
+  480  l
+  481  ls
+  482  kubectl create role mayank   --verb get,list  --resource=pod
+  483  kubectl get pods  --kubeconfig   mayank.config
+  484  kubectl create rolebinding mayankbinding   --role mayank  --user mayank
+  485  kubectl get pods  --kubeconfig   mayank.config
+  486  vim mayank.config
+  487  kubectl get pods  --kubeconfig   mayank.config
+  488  kubectl run mayank --image nginx   --kubeconfig   mayank.config
+  489  kubectl edit role mayank
+  490  kubectl run mayank --image nginx   --kubeconfig   mayank.config
+  491  kubectl get pods  --kubeconfig   mayank.config
+  492  kubectl delete pods mayank   --kubeconfig   mayank.config
+  493  kubectl edit role mayank
+  494  kubectl delete pods mayank   --kubeconfig   mayank.config
+  495  kubectl get pods   --kubeconfig   mayank.config
+  496  kubectl get pv   --kubeconfig   mayank.config
+  497  kubectl create clusterrole mayank  --verb=get,list   --resouces=persistentvolume
+  498  kubectl create clusterrole mayank  --verb=get,list   --resource=persistentvolume
+  499  kubectl get pv   --kubeconfig   mayank.config
+  500  kubectl create clusterrolebinding mayankbinding   --clusterrole=mayank  --user=mayank
+  501  kubectl get pv   --kubeconfig   mayank.config
+  502  kubectl api-resources
+  503  kubectl get pv   --kubeconfig   mayank.config
+
+
